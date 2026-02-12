@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-02-12T00:00:00Z" product-name="backend_user_section_login">
+        <header/>
+        <body>
+            <trans-unit id="pageTitle" resname="pageTitle">
+                <source>Login Required</source>
+            </trans-unit>
+            <trans-unit id="heading" resname="heading">
+                <source>Backend Login Required</source>
+            </trans-unit>
+            <trans-unit id="description" resname="description">
+                <source>This page is part of a protected section that requires a TYPO3 backend account.</source>
+            </trans-unit>
+            <trans-unit id="buttonLabel" resname="buttonLabel">
+                <source>Open TYPO3 Backend</source>
+            </trans-unit>
+            <trans-unit id="hint" resname="hint">
+                <source>After logging in, this page will reload automatically.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

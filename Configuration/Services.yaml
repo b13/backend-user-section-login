@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  B13\BackendUserSectionLogin\:
+    resource: '../Classes/*'
+
+  B13\BackendUserSectionLogin\Middleware\BackendUserSectionGuard:
+    public: true
