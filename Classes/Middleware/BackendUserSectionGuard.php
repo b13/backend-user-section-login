@@ -15,6 +15,7 @@ use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Core\Package\PackageManager;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\PathUtility;
 use TYPO3\CMS\Core\Utility\RootlineUtility;
@@ -298,6 +299,7 @@ final class BackendUserSectionGuard implements MiddlewareInterface
 
     /**
      * Generates the same inline CSS as AuthenticationStyleInformation::getHighlightColorStyles().
+     * v12 uses simple background-color, v13+ uses CSS custom properties with relative colors.
      */
     private function buildHighlightColorCss(string $color): string
     {
@@ -305,6 +307,22 @@ final class BackendUserSectionGuard implements MiddlewareInterface
             return '';
         }
         $color = GeneralUtility::sanitizeCssVariableValue($color);
+
+        if ((new Typo3Version())->getMajorVersion() < 13) {
+            return '
+                .btn-login.disabled, .btn-login[disabled], fieldset[disabled] .btn-login,
+                .btn-login.disabled:hover, .btn-login[disabled]:hover, fieldset[disabled] .btn-login:hover,
+                .btn-login.disabled:focus, .btn-login[disabled]:focus, fieldset[disabled] .btn-login:focus,
+                .btn-login.disabled.focus, .btn-login[disabled].focus, fieldset[disabled] .btn-login.focus,
+                .btn-login.disabled:active, .btn-login[disabled]:active, fieldset[disabled] .btn-login:active,
+                .btn-login.disabled.active, .btn-login[disabled].active, fieldset[disabled] .btn-login.active,
+                .btn-login:hover, .btn-login:focus, .btn-login:active,
+                .btn-login:active:hover, .btn-login:active:focus,
+                .btn-login { background-color: ' . $color . '; }
+                .card-login .card-footer { border-color: ' . $color . '; }
+            ';
+        }
+
         return '
             .typo3-login {
                 --typo3-login-highlight: ' . $color . ';
@@ -388,7 +406,7 @@ final class BackendUserSectionGuard implements MiddlewareInterface
     <link rel="stylesheet" href="{$webfontsCssUrl}">
     <link rel="stylesheet" href="{$backendCssUrl}">{$customCssLinks}
     <style>{$inlineCss}
-        .typo3-login-hint { font-size: var(--typo3-font-size-small); opacity: .65; }
+        .typo3-login-hint { font-size: var(--typo3-font-size-small, .875rem); opacity: .65; }
         .btn-login.d-block { text-align: center; }
     </style>
 </head>
