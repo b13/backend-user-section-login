@@ -63,8 +63,12 @@ those set in `ext_tables.php`, which is not normally loaded during frontend requ
 No custom authentication is implemented — the extension relies entirely on TYPO3's
 built-in backend login, including MFA, rate limiting, and session handling.
 
----
+## Credits
 
-EXT:backend_user_section_login was created by David Steeb in 2026 for [b13, Stuttgart](https://b13.com).
+Backend User Section Login was created by David Steeb and is maintained by
+[b13 GmbH](https://b13.com/?utm_source=backend_user_section_login&utm_medium=readme), Stuttgart, Germany.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you) that help us deliver value in client projects. As part of the way we work, we focus on testing and best practices to ensure long-term performance, reliability, and results in all our code.
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=backend_user_section_login&utm_medium=readme)
+that help us deliver value in client projects. As part of our work, we focus on
+testing and best practices to ensure long-term performance, reliability, and
+results in all our code.
