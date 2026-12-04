@@ -68,7 +68,7 @@ built-in backend login, including MFA, rate limiting, and session handling.
 Backend User Section Login was created by David Steeb and is maintained by
 [b13 GmbH](https://b13.com/?utm_source=backend_user_section_login&utm_medium=readme), Stuttgart, Germany.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you?utm_source=backend_user_section_login&utm_medium=readme)
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=backend_user_section_login&utm_medium=readme)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
