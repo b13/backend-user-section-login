@@ -3,6 +3,12 @@
 	"type": "typo3-cms-extension",
 	"license": "GPL-2.0-or-later",
 	"description": "Shows a login prompt instead of a 403 error for Backend User Section pages, allowing backend users to authenticate from the frontend",
+	"homepage": "https://b13.com/typo3-extensions?utm_source=packagist&utm_medium=referral&utm_campaign=backend-user-section-login",
+	"support": {
+		"docs": "https://github.com/b13/backend-user-section-login#readme",
+		"source": "https://github.com/b13/backend-user-section-login",
+		"issues": "https://github.com/b13/backend-user-section-login/issues"
+	},
 	"require": {
 		"php": "^8.2",
 		"typo3/cms-core": "^13.4 || ^14.0"
